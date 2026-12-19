@@ -1,0 +1,4 @@
+Contact: https://wa.me/51954799196
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: es
+Canonical: https://TU-SITIO/.well-known/security.txt

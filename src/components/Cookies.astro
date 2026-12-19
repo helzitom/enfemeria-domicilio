@@ -1,0 +1,39 @@
+---
+---
+<aside id="cookies" role="dialog" aria-labelledby="ck-t" hidden>
+  <h2 id="ck-t">Tu privacidad</h2>
+  <p>Usamos cookies técnicas para que el sitio funcione y, solo si aceptas, cookies de medición para saber qué secciones se visitan. No guardamos datos de salud. Más en la <a href="/privacidad">política de privacidad</a>.</p>
+  <p class="row">
+    <button class="btn" data-choice="accepted">Aceptar</button>
+    <button class="btn ghost" data-choice="rejected">Solo necesarias</button>
+  </p>
+</aside>
+
+<script>
+  const KEY = "cookie-consent";
+  const box = document.getElementById("cookies")!;
+  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+
+  function loadAnalytics() {
+    // Aquí cargas tu analítica SOLO si hay consentimiento. Ejemplo con Plausible:
+    // const s = document.createElement("script");
+    // s.defer = true; s.dataset.domain = "tudominio.pe"; s.src = "https://plausible.io/js/script.js";
+    // document.head.appendChild(s);
+  }
+
+  const saved = read();
+  if (saved === "accepted") loadAnalytics();
+  if (!saved) box.hidden = false;
+
+  box.addEventListener("click", (e) => {
+    const choice = (e.target as HTMLElement).dataset.choice;
+    if (!choice) return;
+    try { localStorage.setItem(KEY, choice); } catch {}
+    if (choice === "accepted") loadAnalytics();
+    box.hidden = true;
+  });
+
+  document.querySelectorAll("[data-open-cookies]").forEach((el) =>
+    el.addEventListener("click", (e) => { e.preventDefault(); box.hidden = false; })
+  );
+</script>

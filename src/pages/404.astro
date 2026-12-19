@@ -1,0 +1,15 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site, waLink } from "../config";
+---
+<Layout title={`Página no encontrada | ${site.name}`} description="La página que buscas no existe." noindex>
+  <main class="legal nf">
+    <h1>404</h1>
+    <h2>No encontramos esta página</h2>
+    <p>Puede que el enlace esté mal escrito o que la página ya no exista.</p>
+    <p class="row">
+      <a class="btn" href="/">Volver al inicio</a>
+      <a class="btn wa" href={waLink()} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+    </p>
+  </main>
+</Layout>

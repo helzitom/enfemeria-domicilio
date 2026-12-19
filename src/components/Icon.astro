@@ -1,0 +1,5 @@
+---
+import { icons } from "../config";
+const { name, size = 24, stroke = false } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill={stroke ? "none" : "currentColor"} stroke={stroke ? "currentColor" : "none"} stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={icons[name]} /></svg>

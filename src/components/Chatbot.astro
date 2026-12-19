@@ -1,0 +1,66 @@
+---
+import Icon from "./Icon.astro";
+---
+<button id="bot-open" class="bot-fab" aria-expanded="false" aria-controls="bot">
+  <Icon name="chat" stroke /> Consultas
+</button>
+
+<section id="bot" aria-label="Asistente de consultas" hidden>
+  <header>
+    <strong>Asistente de la Lic. Lorena</strong>
+    <button id="bot-close" aria-label="Cerrar asistente"><Icon name="close" size={20} stroke /></button>
+  </header>
+  <ol id="bot-log" aria-live="polite"></ol>
+  <p id="bot-opts" class="opts"></p>
+  <small>Orientación general. No reemplaza una consulta médica. Emergencias: 106 (SAMU).</small>
+</section>
+
+<script>
+  import { waLink, site } from "../config";
+
+  type Node = { t: string; o: [string, string][] };
+  const flow: Record<string, Node> = {
+    start: { t: "Hola, soy el asistente de la Lic. Lorena Lujan. ¿Qué quieres saber?", o: [["Servicios", "servicios"], ["Zonas de atención", "zonas"], ["¿Necesito receta?", "receta"], ["Vitaminas endovenosas", "vit"], ["Turnos y cuidado integral", "turnos"]] },
+    servicios: { t: "Atendemos a domicilio: inyectables y venoclisis, curación de heridas, sondas y ostomías, nebulizaciones, cuidado postoperatorio, turnos de enfermería, controles preventivos y capacitación a cuidadores.", o: [["Vitaminas endovenosas", "vit"], ["Turnos y cuidado integral", "turnos"], ["Cotizar por WhatsApp", "wa"], ["Volver", "start"]] },
+    zonas: { t: `Atendemos en ${site.zones.join(", ")}. Si estás en un distrito cercano, consúltanos por WhatsApp.`, o: [["Consultar mi distrito", "wa"], ["Volver", "start"]] },
+    receta: { t: "Inyectables, vitaminas endovenosas, venoclisis y manejo de dispositivos requieren receta o indicación médica vigente. Controles preventivos y educación no la necesitan.", o: [["Agendar por WhatsApp", "wa"], ["Volver", "start"]] },
+    vit: { t: "El cóctel de vitaminas endovenosas se administra a domicilio con receta médica, con materiales descartables y control de signos vitales. Ten lista tu receta al coordinar.", o: [["Agendar por WhatsApp", "wa"], ["Otros servicios", "servicios"], ["Volver", "start"]] },
+    turnos: { t: "Ofrecemos turnos de 8, 12 o 24 horas para postoperados, adultos mayores, pacientes crónicos y apoyo a puérperas y recién nacidos. La cotización depende de la zona y el horario.", o: [["Cotizar por WhatsApp", "wa"], ["Volver", "start"]] },
+  };
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const panel = $("bot"), log = $("bot-log"), opts = $("bot-opts"), fab = $("bot-open");
+
+  function say(text: string, me = false) {
+    const li = document.createElement("li");
+    li.textContent = text;
+    if (me) li.className = "me";
+    log.appendChild(li);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function show(key: string) {
+    const n = flow[key];
+    say(n.t);
+    opts.replaceChildren();
+    for (const [label, next] of n.o) {
+      const b = document.createElement("button");
+      b.className = "chip";
+      b.textContent = label;
+      b.onclick = () => {
+        say(label, true);
+        if (next === "wa") window.open(waLink("Hola Lic. Lorena, vengo de la web y quisiera agendar o cotizar un servicio."), "_blank", "noopener");
+        else show(next);
+      };
+      opts.appendChild(b);
+    }
+  }
+
+  function toggle(open: boolean) {
+    panel.hidden = !open;
+    fab.setAttribute("aria-expanded", String(open));
+    if (open && !log.children.length) show("start");
+  }
+  fab.onclick = () => toggle(panel.hidden);
+  $("bot-close").onclick = () => toggle(false);
+</script>

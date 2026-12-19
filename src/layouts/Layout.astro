@@ -35,5 +35,24 @@ const ld = {
   <body>
     <slot />
     <Cookies />
+   <script>
+      // Navegación interna sin "#" en la dirección
+      document.addEventListener("click", (e) => {
+        const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+        if (!a) return;
+        const id = a.getAttribute("href")!.slice(1);
+        const target = id ? document.getElementById(id) : null;
+        if (!target) return;
+        e.preventDefault();
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+        history.replaceState(null, "", location.pathname + location.search);
+      });
+
+      // Si alguien entra con un enlace que ya trae "#algo", se limpia
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    </script>
   </body>
 </html>

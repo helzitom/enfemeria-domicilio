@@ -23,7 +23,7 @@ import { site, services, faqs, waLink } from "../config";
     <section id="inicio" class="hero">
       <hgroup>
         <h1>Servicio de enfermería a domicilio</h1>
-        <p>Soy la Lic. Lorena Lujan Valentin. Cuido a pacientes postoperados, adultos mayores y familias en Lima Este y Centro, siguiendo siempre la indicación de tu médico.</p>
+        <p>Licenciada Lorena Lujan Valentin, enfermera colegiada y especializada. Acompaño tu recuperación en casa con atención personalizada, técnica rigurosa y un trato cercano, siempre bajo la indicación de tu médico. Atiendo en El Agustino, Santa Anita, La Molina, San Juan de Lurigancho y Lima Centro.</p>
         <p class="row">
           <a class="btn" href={waLink()} target="_blank" rel="noopener noreferrer"><Icon name="wa" size={18} /> Agendar por WhatsApp</a>
           <a class="btn ghost" href="#servicios">Ver servicios</a>
@@ -128,7 +128,7 @@ import { site, services, faqs, waLink } from "../config";
   document.getElementById("wa-form")!.addEventListener("submit", (e) => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target as HTMLFormElement)) as Record<string, string>;
-    const msg = `Hola Lic. Lorena, soy ${d.nombre}. Estoy en ${d.distrito} y necesito: ${d.servicio}. Receta o indicación médica: ${d.receta}.${d.detalle ? ` Detalles: ${d.detalle}` : ""}`;
+    const msg = `Hola Licenciada Lorena, me llamo ${d.nombre}. Me ubico en ${d.distrito} y necesito: ${d.servicio}. Receta o indicación médica: ${d.receta}.${d.detalle ? ` Detalles: ${d.detalle}` : ""}`;
     window.open(waLink(msg), "_blank", "noopener,noreferrer");
   });
 </script>

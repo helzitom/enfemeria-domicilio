@@ -4,18 +4,29 @@ import Chatbot from "../components/Chatbot.astro";
 import Icon from "../components/Icon.astro";
 import { site, services, faqs, waLink } from "../config";
 ---
+
 <Layout
   title={`Enfermera a domicilio en Lima Este | ${site.name}`}
   description="Enfermería a domicilio en El Agustino, Santa Anita, La Molina y San Juan de Lurigancho: inyectables, vitaminas endovenosas, curaciones, cuidado postoperatorio y turnos."
 >
   <header class="top">
-    <a href="#inicio" class="brand">{site.short}<small>{site.role}</small></a>
+    <a href="#inicio" class="brand">
+      {site.short}
+      <small>{site.role}</small>
+    </a>
     <nav aria-label="Principal">
       <a href="#servicios">Servicios</a>
       <a href="#proceso">Cómo funciona</a>
       <a href="#zonas">Zonas</a>
       <a href="#preguntas">Preguntas</a>
-      <a class="btn wa" href={waLink()} target="_blank" rel="noopener noreferrer"><Icon name="wa" size={18} /> WhatsApp</a>
+      <a
+        class="btn wa"
+        href={waLink()}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="wa" size={18} /> WhatsApp
+      </a>
     </nav>
   </header>
 
@@ -23,26 +34,73 @@ import { site, services, faqs, waLink } from "../config";
     <section id="inicio" class="hero">
       <hgroup>
         <h1>Servicio de enfermería a domicilio</h1>
-        <p>Licenciada Lorena Lujan Valentin, enfermera colegiada y especializada. Acompaño tu recuperación en casa con atención personalizada, técnica rigurosa y un trato cercano, siempre bajo la indicación de tu médico. Atiendo en El Agustino, Santa Anita, La Molina, San Juan de Lurigancho y Lima Centro.</p>
+        <p>
+          Licenciada Lorena Lujan Valentin, enfermera colegiada y especializada.
+          Acompaño tu recuperación en casa con atención personalizada, técnica
+          rigurosa y un trato cercano, siempre bajo la indicación de tu médico.
+          Atiendo en El Agustino, Santa Anita, La Molina, San Juan de Lurigancho
+          y Lima Centro.
+        </p>
         <p class="row">
-          <a class="btn" href={waLink()} target="_blank" rel="noopener noreferrer"><Icon name="wa" size={18} /> Agendar por WhatsApp</a>
-          <a class="btn ghost" href="#servicios">Ver servicios</a>
+          <a
+            class="btn"
+            href={waLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="wa" size={18} /> Agendar por WhatsApp
+          </a>
+          <a class="btn ghost" href="#servicios">
+            Ver servicios
+          </a>
         </p>
         <p class="note">Colegiada CEP N.° {site.cep}</p>
       </hgroup>
-      <img src="/lorena.svg" alt={`${site.name}, ${site.role}`} width="480" height="560" fetchpriority="high" />
+      <img
+        src="/lorena.svg"
+        alt={`${site.name}, ${site.role}`}
+        width="480"
+        height="560"
+        fetchpriority="high"
+      />
     </section>
 
-    <section id="servicios" class="tinted">
-      <h2>Servicios a domicilio</h2>
-      <p class="lead">Todo lo que necesitas sin salir de casa. Los servicios marcados requieren receta o indicación médica.</p>
-      <ul class="services">
+    <section id="servicios" class="svc">
+      <header class="svc-intro">
+        <img
+          src="/public/enf.png"
+          alt="Enfermera atendiendo a un paciente en su hogar"
+          width="640"
+          height="768"
+          loading="lazy"
+        />
+        <hgroup>
+          <h2>Servicios a domicilio</h2>
+          <p class="lead">
+            Todo lo que necesitas sin salir de casa, con la seguridad de una
+            enfermera colegiada.
+          </p>
+          <p class="legend">
+            <Icon name="file" size={18} stroke /> Los servicios con la etiqueta
+            "Con receta médica" requieren receta o indicación médica.
+          </p>
+        </hgroup>
+      </header>
+
+      <ul class="svc-grid">
         {services.map((s) => (
           <li>
+            <span class="ico">
+              <Icon name={s.icon} size={28} stroke />
+            </span>
+            {s.rx && <strong class="rx">Con receta médica</strong>}
             <h3>{s.title}</h3>
             <p>{s.text}</p>
-            <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
-            {s.rx && <strong class="rx">Con receta médica</strong>}
+            <ul>
+              {s.items.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
           </li>
         ))}
       </ul>
@@ -51,10 +109,27 @@ import { site, services, faqs, waLink } from "../config";
     <section id="proceso">
       <h2>Cómo funciona</h2>
       <ol class="steps">
-        <li><h3>Escríbenos</h3><p>Cuéntanos qué necesitas y en qué distrito estás.</p></li>
-        <li><h3>Envía tu indicación</h3><p>Si el servicio lo requiere, comparte tu receta o indicación médica.</p></li>
-        <li><h3>Coordinamos la visita</h3><p>Acordamos día, hora y costo antes de ir.</p></li>
-        <li><h3>Te atendemos en casa</h3><p>Con materiales descartables, bioseguridad y un registro de lo realizado.</p></li>
+        <li>
+          <h3>Escríbenos</h3>
+          <p>Cuéntanos qué necesitas y en qué distrito estás.</p>
+        </li>
+        <li>
+          <h3>Envía tu indicación</h3>
+          <p>
+            Si el servicio lo requiere, comparte tu receta o indicación médica.
+          </p>
+        </li>
+        <li>
+          <h3>Coordinamos la visita</h3>
+          <p>Acordamos día, hora y costo antes de ir.</p>
+        </li>
+        <li>
+          <h3>Te atendemos en casa</h3>
+          <p>
+            Con materiales descartables, bioseguridad y un registro de lo
+            realizado.
+          </p>
+        </li>
       </ol>
     </section>
 
@@ -62,14 +137,25 @@ import { site, services, faqs, waLink } from "../config";
       <img src="/lorena.svg" alt="" width="240" height="280" loading="lazy" />
       <article>
         <h2>Sobre la Lic. Lorena</h2>
-        <p>Licenciada en Enfermería colegiada (CEP N.° {site.cep}). Atiende con trato cercano y técnica rigurosa a personas que se recuperan en casa y a las familias que las acompañan.</p>
-        <p>Si tienes dudas sobre tu caso, escribe antes de agendar: te orientamos con honestidad sobre lo que se puede hacer a domicilio.</p>
+        <p>
+          Licenciada en Enfermería colegiada (CEP N.° {site.cep}). Atiende con
+          trato cercano y técnica rigurosa a personas que se recuperan en casa y
+          a las familias que las acompañan.
+        </p>
+        <p>
+          Si tienes dudas sobre tu caso, escribe antes de agendar: te orientamos
+          con honestidad sobre lo que se puede hacer a domicilio.
+        </p>
       </article>
     </section>
 
     <section id="zonas">
       <h2>Zonas de atención</h2>
-      <ul class="zones">{site.zones.map((z) => <li>{z}</li>)}</ul>
+      <ul class="zones">
+        {site.zones.map((z) => (
+          <li>{z}</li>
+        ))}
+      </ul>
       <p>¿Tu distrito no aparece? Consúltanos, a veces podemos coordinar.</p>
     </section>
 
@@ -84,42 +170,82 @@ import { site, services, faqs, waLink } from "../config";
     </section>
 
     <section id="contacto">
-      <h2>Solicita tu atención</h2>
-      <p class="lead">Completa el formulario y se abrirá WhatsApp con tu mensaje listo. No guardamos tus datos.</p>
+      <h2>Agenda tu visita</h2>
+      <p class="lead">
+        Completa el formulario y se abrirá WhatsApp con tu mensaje listo. No
+        guardamos tus datos.
+      </p>
       <form id="wa-form">
-        <label>Nombre<input name="nombre" required autocomplete="name" maxlength="60" /></label>
-        <label>Distrito
+        <label>
+          Nombre
+          <input name="nombre" required autocomplete="name" maxlength="60" />
+        </label>
+        <label>
+          Distrito
           <select name="distrito" required>
             <option value="">Elige uno</option>
-            {site.zones.map((z) => <option>{z}</option>)}
+            {site.zones.map((z) => (
+              <option>{z}</option>
+            ))}
             <option>Otro</option>
           </select>
         </label>
-        <label>Servicio
+        <label>
+          Servicio
           <select name="servicio" required>
             <option value="">Elige uno</option>
-            {services.map((s) => <option>{s.title}</option>)}
+            {services.map((s) => (
+              <option>{s.title}</option>
+            ))}
           </select>
         </label>
-        <label>¿Tienes receta o indicación médica?
+        <label>
+          ¿Tienes receta o indicación médica?
           <select name="receta">
-            <option>Sí</option><option>No</option><option>No lo sé</option>
+            <option>Sí</option>
+            <option>No</option>
+            <option>No lo sé</option>
           </select>
         </label>
-        <label class="full">Detalles (opcional, sin diagnósticos extensos)<textarea name="detalle" rows="3" maxlength="400" autocomplete="off"></textarea></label>
-        <button class="btn wa full" type="submit"><Icon name="wa" size={18} /> Enviar por WhatsApp</button>
+        <label class="full">
+          Detalles (opcional, sin diagnósticos extensos)
+          <textarea
+            name="detalle"
+            rows="3"
+            maxlength="400"
+            autocomplete="off"
+          ></textarea>
+        </label>
+        <button class="btn wa full" type="submit">
+          <Icon name="wa" size={18} /> Enviar por WhatsApp
+        </button>
       </form>
     </section>
   </main>
 
   <footer>
-    <p><strong>{site.name}</strong>, {site.role}. CEP N.° {site.cep}.</p>
+    <p>
+      <strong>{site.name}</strong>, {site.role}. CEP N.° {site.cep}.
+    </p>
     <p>WhatsApp {site.phoneDisplay}</p>
-    <p><a href="/privacidad">Privacidad y cookies</a> <a href="#" data-open-cookies>Configurar cookies</a></p>
+    <p>
+      <a href="/privacidad">Privacidad y cookies</a>{" "}
+      <a href="#" data-open-cookies>
+        Configurar cookies
+      </a>
+    </p>
     <p>No atendemos emergencias. En caso de emergencia llama al 106 (SAMU).</p>
   </footer>
 
-  <a class="wa-fab" href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"><Icon name="wa" size={28} /></a>
+  <a
+    class="wa-fab"
+    href={waLink()}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Escribir por WhatsApp"
+  >
+    <Icon name="wa" size={28} />
+  </a>
   <Chatbot />
 </Layout>
 
@@ -127,7 +253,9 @@ import { site, services, faqs, waLink } from "../config";
   import { waLink } from "../config";
   document.getElementById("wa-form")!.addEventListener("submit", (e) => {
     e.preventDefault();
-    const d = Object.fromEntries(new FormData(e.target as HTMLFormElement)) as Record<string, string>;
+    const d = Object.fromEntries(
+      new FormData(e.target as HTMLFormElement),
+    ) as Record<string, string>;
     const msg = `Hola Licenciada Lorena, me llamo ${d.nombre}. Me ubico en ${d.distrito} y necesito: ${d.servicio}. Receta o indicación médica: ${d.receta}.${d.detalle ? ` Detalles: ${d.detalle}` : ""}`;
     window.open(waLink(msg), "_blank", "noopener,noreferrer");
   });
